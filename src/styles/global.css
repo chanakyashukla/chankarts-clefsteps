@@ -300,7 +300,9 @@ img {
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  white-space: nowrap;
+  white-space: normal;
+  max-width: 100%;
+  text-align: left;
 }
 
 .chip-accent {
