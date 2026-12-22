@@ -14,8 +14,9 @@ export function Footer() {
         </div>
         <p className="footer-tagline">One clef at a time. One note at a time.</p>
         <p className="faint">
-          © 2026 Chanakya Shukla · A ChankArts product · <Link to="/about">About</Link> ·{' '}
-          <Link to="/settings">Theme Settings</Link> · <Link to="/progress">My Progress</Link>
+          © 2026 Chanakya Shukla · A ChankArts product · <a href="https://chankarts.com/">Back to ChankArts</a> ·{' '}
+          <Link to="/about">About</Link> · <Link to="/settings">Theme Settings</Link> ·{' '}
+          <Link to="/progress">My Progress</Link>
         </p>
       </div>
     </footer>

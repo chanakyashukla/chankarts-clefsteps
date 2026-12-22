@@ -401,6 +401,12 @@ img {
   background: var(--accent-soft);
 }
 
+.nav-link-external {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  margin-left: var(--sp-2);
+}
+
 .nav-toggle {
   display: none;
   margin-left: auto;

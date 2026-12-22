@@ -11,6 +11,40 @@ progress tracking and shareable report cards.
 
 ---
 
+## Production deployment (chankarts.com/clefsteps/)
+
+ClefSteps is published under the main ChankArts website while remaining fully
+independent in this repository:
+
+- **Source of truth:** https://github.com/chanakyashukla/chankarts-clefsteps (this repo)
+- **Production:** https://chankarts.com/clefsteps/ — served by the ChankArts website's
+  Cloudflare Pages project from `chankarts-site/clefsteps/`
+- **Preview:** https://chanakyashukla.github.io/chankarts-clefsteps/ (GitHub Pages, dev/review)
+
+### Releasing an update
+
+```bash
+node scripts/publish-to-chankarts-site.mjs     # tests + build + publish + validate
+cd ../chankarts-site
+git add clefsteps && git commit -m "Update ClefSteps production build" && git push
+```
+
+The script runs the TypeScript check and the full test suite, builds the production
+bundle, copies only the publishable files into `chankarts-site/clefsteps/` (QA fixtures
+such as `qa-report-seed.html` are excluded), and validates the output (required files,
+canonical URL, relative asset paths, manifest). The website repository's Cloudflare
+Pages integration deploys automatically on push — no manual publishing steps.
+
+Set `CHANKARTS_SITE_DIR` if the website repository is cloned elsewhere.
+
+### Application notes for production
+
+- Asset paths are relative (`base: './'`) and routing is hash-based, so the app works at
+  any path — `/clefsteps/`, the GitHub Pages preview, or `file://`.
+- `index.html` carries the canonical URL `https://chankarts.com/clefsteps/` and matching
+  Open Graph metadata.
+- "Back to ChankArts" links in the navigation and footer return to https://chankarts.com/.
+
 ## Release 1 notes
 
 - **Student identity step.** Every standalone assessment begins with "Who is taking this

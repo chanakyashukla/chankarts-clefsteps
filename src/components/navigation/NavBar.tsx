@@ -64,6 +64,9 @@ export function NavBar() {
                 {link.label}
               </NavLink>
             ))}
+            <a className="nav-link nav-link-external" href="https://chankarts.com/">
+              Back to ChankArts
+            </a>
           </div>
         </nav>
       </div>
