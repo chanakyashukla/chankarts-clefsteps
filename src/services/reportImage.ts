@@ -106,18 +106,18 @@ export function renderReportCardPng(attempt: AttemptRecord, theme: ThemeDefiniti
     ctx.font = 'italic 30px Georgia, serif';
     ctx.fillText('Progress Report Card', WIDTH / 2, 316);
 
-    // Demo / preview classification badge
+    // Demo / preview classification badge (aligned with the report title row)
     if (attempt.mode !== 'cma') {
       const badgeW = 210;
       const badgeX = WIDTH - MARGIN - 60 - badgeW;
       ctx.strokeStyle = accent;
       ctx.lineWidth = 2.5;
       ctx.beginPath();
-      ctx.roundRect(badgeX, 128, badgeW, 52, 26);
+      ctx.roundRect(badgeX, 286, badgeW, 52, 26);
       ctx.stroke();
       ctx.fillStyle = accent;
       ctx.font = '600 21px -apple-system, "Segoe UI", sans-serif';
-      spaced(ctx, 'DEMO TEST', badgeX + badgeW / 2, 161, 6);
+      spaced(ctx, 'DEMO TEST', badgeX + badgeW / 2, 319, 6);
     }
 
     // Divider
