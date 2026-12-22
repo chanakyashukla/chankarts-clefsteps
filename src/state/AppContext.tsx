@@ -54,12 +54,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
     saveSettings(settings);
   }, [settings]);
 
-  // Background score: apply the saved preference and start the music with the
-  // welcome screen (mounted once per app load).
+  // Background score: apply the saved listening preference. Playback itself is
+  // started by the welcome screen's "Start Learning" click (see App.tsx), never
+  // automatically at page load.
   useEffect(() => {
     audioService.setMuted(settings.audio.muted);
     audioService.setVolume(settings.audio.volume);
-    if (!settings.audio.muted) audioService.startWhenAllowed();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

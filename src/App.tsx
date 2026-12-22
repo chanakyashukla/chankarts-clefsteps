@@ -1,7 +1,8 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { HashRouter, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { Footer } from '@/components/navigation/Footer';
 import { NavBar } from '@/components/navigation/NavBar';
+import { audioService } from '@/services/audio';
 import { About } from '@/pages/About';
 import { AssessmentPage } from '@/pages/AssessmentPage';
 import { ChooseClef } from '@/pages/ChooseClef';
@@ -12,19 +13,10 @@ import { ProgressSnapshot } from '@/pages/ProgressSnapshot';
 import { ReportPage } from '@/pages/ReportPage';
 import { Settings } from '@/pages/Settings';
 import { Welcome } from '@/pages/Welcome';
-import { AppProvider } from '@/state/AppContext';
+import { AppProvider, useApp } from '@/state/AppContext';
 import { useEffect } from 'react';
 
-/** Session-scoped: the welcome screen greets each new visit, then steps aside. */
-const WELCOME_KEY = 'clefsteps:welcome-seen';
-
-function readWelcomeSeen(): boolean {
-  try {
-    return window.sessionStorage.getItem(WELCOME_KEY) === '1';
-  } catch {
-    return true; // storage unavailable — skip the splash rather than trap the user
-  }
-}
+/** The welcome screen opens every visit; "Start Learning" enters the app. */
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -37,19 +29,24 @@ function ScrollToTop() {
 function Shell() {
   const location = useLocation();
   const navigate = useNavigate();
-  const [welcomeSeen, setWelcomeSeen] = useState<boolean>(readWelcomeSeen);
+  const { settings } = useApp();
+  // The welcome screen is the entry point of every visit: music begins with the
+  // "Start Learning" click there, never before it.
+  const [entered, setEntered] = useState(false);
+  const intendedRef = useRef<string>('/');
+
+  if (!entered && location.pathname && location.pathname !== '/welcome') {
+    // Remember where the student was headed so Start Learning resumes it.
+    intendedRef.current = `${location.pathname}${location.search ?? ''}` || '/';
+  }
 
   const enterApp = useCallback(() => {
-    try {
-      window.sessionStorage.setItem(WELCOME_KEY, '1');
-    } catch {
-      /* ignore */
-    }
-    setWelcomeSeen(true);
-    navigate('/');
-  }, [navigate]);
+    setEntered(true);
+    if (!settings.audio.muted) void audioService.play();
+    navigate(intendedRef.current || '/');
+  }, [navigate, settings.audio.muted]);
 
-  const showWelcome = !welcomeSeen || location.pathname === '/welcome';
+  const showWelcome = !entered || location.pathname === '/welcome';
 
   return (
     <>

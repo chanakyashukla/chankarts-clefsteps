@@ -140,10 +140,10 @@ counts, ranges, accidentals, distractor profiles and mastery thresholds are data
    external services and works offline. Native sharing sends a theme-matched PNG report
    card through the device share sheet where supported, falling back to downloading it.
 6. **Audio.** The founder's original score ships as two pieces (`src/assets/audio/`)
-   that alternate in a continuous loop — Part 1 → Part 2 → Part 1 → … Music starts
-   automatically with the welcome screen (as soon as the browser permits sound) and
-   defaults to ON per user; mute and volume controls switch it off, and that choice is
-   remembered per user.
+   that alternate in a continuous loop — Part 1 → Part 2 → Part 1 → … Music begins when
+   the student presses Start Learning on the welcome screen (never before an
+   interaction) and defaults to ON per user; mute and volume controls switch it off,
+   and that choice is remembered per user.
 7. **Persistence.** Progress and preferences are stored in `localStorage` under a
    versioned namespace. Every attempt is kept; retakes never overwrite earlier records.
 

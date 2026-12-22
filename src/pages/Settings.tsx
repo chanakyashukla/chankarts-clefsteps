@@ -59,8 +59,8 @@ export function Settings() {
             <h2>Background music</h2>
             <p className="muted">
               The founder&rsquo;s original ClefSteps score — two pieces that alternate in a
-              continuous loop (Part 1 → Part 2 → Part 1 → …). Music plays automatically, starting
-              with the welcome screen, and you can switch it off at any time.
+              continuous loop (Part 1 → Part 2 → Part 1 → …). Music begins when you press Start
+              Learning on the welcome screen, and you can switch it off at any time.
             </p>
 
             <div className="stack-4" style={{ marginTop: 'var(--sp-4)' }}>

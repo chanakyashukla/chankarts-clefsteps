@@ -152,8 +152,8 @@ The founder's original ClefSteps score ships in `src/assets/audio/` as two piece
 (`bgm-01.mp3`, `bgm-02.mp3`) that play in an alternating continuous loop —
 Part 1 → Part 2 → Part 1 → …
 
-- **Starts on its own** with the welcome screen (the first tap or key press releases
-  any browser autoplay block).
+- **Begins at Start Learning** — the music starts when the student presses Start
+  Learning on the welcome screen (never before an interaction), easing in gently.
 - **Gentle by default** — a 35 % default volume with a 1.2 s fade-in whenever the music
   starts from silence, so it never bursts in. Track hand-offs do not fade (the score is
   continuous and must not dip).
