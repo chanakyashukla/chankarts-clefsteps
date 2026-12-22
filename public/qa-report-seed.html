@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>QA report seed — ClefSteps</title>
+  </head>
+  <body>
+    <p>Preparing a sample report card…</p>
+    <script>
+      // QA helper: seeds localStorage with one sample assessment record and then
+      // opens the report card, so the PDF can be exported headlessly:
+      //   chrome --headless --print-to-pdf=out.pdf http://localhost:5199/qa-report-seed.html
+      // Uses the app's real storage schema and keys (unchanged for backward compatibility).
+      const answers = [
+        ['C#4', 'C#4', 'C#4', true],
+        ['D4', 'E4', 'D4', false],
+        ['F#4', 'F#4', 'F#4', true],
+        ['G4', 'G4', 'G4', true],
+        ['A#4', 'A#4', 'A#4', true],
+        ['B4', 'B4', 'B4', true],
+        ['C5', 'C5', 'C5', true],
+        ['D#4', 'D4', 'D#4', false],
+        ['F4', 'F4', 'F4', true],
+        ['C#5', 'C#5', 'C#5', true],
+      ].map((row, index) => ({
+        questionId: 'treble-2-q' + String(index + 1).padStart(2, '0'),
+        displayedNote: row[0],
+        studentAnswer: row[1],
+        correctAnswer: row[2],
+        isCorrect: row[3],
+      }));
+
+      const attempt = {
+        id: 'CA-TRL2-20261218-QA01',
+        clefId: 'treble',
+        clefName: 'Treble Clef',
+        levelId: 'treble-2',
+        level: 2,
+        levelTitle: 'Introduction to Sharps',
+        startedAt: '2026-12-18T18:30:00.000Z',
+        completedAt: '2026-12-18T18:36:00.000Z',
+        questionCount: 10,
+        score: 8,
+        total: 10,
+        correct: 8,
+        incorrect: 2,
+        percentage: 80,
+        remark: 'Very Good! Keep it up!',
+        answers: answers,
+        studentName: 'Aarav Sharma',
+        mode: 'demo',
+      };
+
+      const settings = {
+        version: 1,
+        themeId: 'gold',
+        studentName: 'Aarav Sharma',
+        audio: { muted: true, volume: 0.6 },
+        lastClefId: 'treble',
+      };
+
+      const progress = { version: 1, attempts: [attempt] };
+
+      try {
+        window.sessionStorage.setItem('clefsteps:welcome-seen', '1');
+        window.localStorage.setItem('chankarts-sight-reading:settings:v1', JSON.stringify(settings));
+        const existing = window.localStorage.getItem('chankarts-sight-reading:demo-progress:v1');
+        const parsed = existing ? JSON.parse(existing) : { version: 1, attempts: [] };
+        if (!parsed.attempts.some((a) => a.id === attempt.id)) parsed.attempts.push(attempt);
+        window.localStorage.setItem('chankarts-sight-reading:demo-progress:v1', JSON.stringify(parsed));
+      } catch (error) {
+        document.body.textContent = 'Storage unavailable: ' + error.message;
+      }
+
+      window.location.replace('./' + (window.location.hash || '#/report/' + attempt.id));
+    </script>
+  </body>
+</html>

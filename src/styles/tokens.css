@@ -1,0 +1,207 @@
+/* ============================================================
+   ClefSteps — design tokens & themes
+   Default: Gold on Black (premium, minimal).
+   Notation inks are defined per theme so staff lines, noteheads,
+   accidentals and clefs always stay clearly distinguishable.
+   ============================================================ */
+
+:root {
+  /* Typography */
+  --font-display: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+  --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    sans-serif;
+
+  /* Spacing scale */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 64px;
+  --sp-9: 96px;
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 26px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --speed: 180ms;
+}
+
+/* ------------------------- Gold on Black (default) ------------------- */
+[data-theme='gold'],
+:root {
+  --bg: #0b0a08;
+  --bg-elevated: #12100b;
+  --surface: #171410;
+  --surface-2: #1f1a13;
+  --border: rgba(212, 175, 55, 0.16);
+  --border-strong: rgba(212, 175, 55, 0.38);
+  --text: #f4eddc;
+  --text-muted: #b7a987;
+  --text-faint: #7d7157;
+
+  --accent: #d4af37;
+  --accent-strong: #f2d57e;
+  --accent-contrast: #14100a;
+  --accent-soft: rgba(212, 175, 55, 0.12);
+  --accent-softer: rgba(212, 175, 55, 0.06);
+
+  --success: #a9c98a;
+  --success-soft: rgba(169, 201, 138, 0.14);
+  --caution: #e0a458;
+  --caution-soft: rgba(224, 164, 88, 0.14);
+  --danger: #e0716b;
+  --danger-soft: rgba(224, 113, 107, 0.14);
+
+  /* Notation inks */
+  --staff-ink: rgba(233, 214, 160, 0.62);
+  --notation-ink: #f7f0dd;
+  --notation-wrong: #e89a92;
+
+  --shadow-1: 0 2px 10px rgba(0, 0, 0, 0.35);
+  --shadow-2: 0 18px 44px rgba(0, 0, 0, 0.45);
+  --glow: 0 6px 26px rgba(212, 175, 55, 0.22);
+}
+
+/* ------------------------- Classic Light ----------------------------- */
+[data-theme='light'] {
+  --bg: #faf6ee;
+  --bg-elevated: #f3ecdf;
+  --surface: #fffdf8;
+  --surface-2: #f6efe2;
+  --border: rgba(94, 71, 30, 0.16);
+  --border-strong: rgba(94, 71, 30, 0.34);
+  --text: #241d12;
+  --text-muted: #6d5f47;
+  --text-faint: #9c8f77;
+
+  --accent: #9a6b1d;
+  --accent-strong: #7c5412;
+  --accent-contrast: #fffdf6;
+  --accent-soft: rgba(154, 107, 29, 0.1);
+  --accent-softer: rgba(154, 107, 29, 0.05);
+
+  --success: #3f7a3a;
+  --success-soft: rgba(63, 122, 58, 0.12);
+  --caution: #a8631a;
+  --caution-soft: rgba(168, 99, 26, 0.12);
+  --danger: #b2453c;
+  --danger-soft: rgba(178, 69, 60, 0.1);
+
+  --staff-ink: rgba(41, 31, 15, 0.72);
+  --notation-ink: #1d1609;
+  --notation-wrong: #b2453c;
+
+  --shadow-1: 0 2px 10px rgba(80, 60, 20, 0.1);
+  --shadow-2: 0 18px 44px rgba(80, 60, 20, 0.16);
+  --glow: 0 6px 26px rgba(154, 107, 29, 0.18);
+}
+
+/* ------------------------- Midnight Blue ----------------------------- */
+[data-theme='midnight'] {
+  --bg: #08111f;
+  --bg-elevated: #0c1830;
+  --surface: #102038;
+  --surface-2: #16294a;
+  --border: rgba(127, 180, 255, 0.16);
+  --border-strong: rgba(127, 180, 255, 0.38);
+  --text: #e8eefb;
+  --text-muted: #9fb2d4;
+  --text-faint: #64779b;
+
+  --accent: #79b0ff;
+  --accent-strong: #a8cdff;
+  --accent-contrast: #071022;
+  --accent-soft: rgba(121, 176, 255, 0.12);
+  --accent-softer: rgba(121, 176, 255, 0.06);
+
+  --success: #7fd6a2;
+  --success-soft: rgba(127, 214, 162, 0.14);
+  --caution: #f0c274;
+  --caution-soft: rgba(240, 194, 116, 0.14);
+  --danger: #f28f88;
+  --danger-soft: rgba(242, 143, 136, 0.14);
+
+  --staff-ink: rgba(158, 194, 244, 0.55);
+  --notation-ink: #e9f0fc;
+  --notation-wrong: #f28f88;
+
+  --shadow-1: 0 2px 12px rgba(2, 8, 20, 0.4);
+  --shadow-2: 0 18px 44px rgba(2, 8, 20, 0.55);
+  --glow: 0 6px 26px rgba(121, 176, 255, 0.22);
+}
+
+/* ------------------------- Emerald ----------------------------------- */
+[data-theme='emerald'] {
+  --bg: #06120c;
+  --bg-elevated: #0a1c13;
+  --surface: #0e241a;
+  --surface-2: #143024;
+  --border: rgba(87, 201, 139, 0.16);
+  --border-strong: rgba(87, 201, 139, 0.38);
+  --text: #e7f4ec;
+  --text-muted: #9dc4ae;
+  --text-faint: #648c74;
+
+  --accent: #57c98b;
+  --accent-strong: #88e5b4;
+  --accent-contrast: #05130c;
+  --accent-soft: rgba(87, 201, 139, 0.12);
+  --accent-softer: rgba(87, 201, 139, 0.06);
+
+  --success: #8fe0a8;
+  --success-soft: rgba(143, 224, 168, 0.14);
+  --caution: #ecc06a;
+  --caution-soft: rgba(236, 192, 106, 0.14);
+  --danger: #ef8d84;
+  --danger-soft: rgba(239, 141, 132, 0.14);
+
+  --staff-ink: rgba(150, 214, 178, 0.52);
+  --notation-ink: #e9f6ee;
+  --notation-wrong: #ef8d84;
+
+  --shadow-1: 0 2px 12px rgba(2, 12, 7, 0.4);
+  --shadow-2: 0 18px 44px rgba(2, 12, 7, 0.55);
+  --glow: 0 6px 26px rgba(87, 201, 139, 0.22);
+}
+
+/* ------------------------- Lavender ---------------------------------- */
+[data-theme='lavender'] {
+  --bg: #100c1e;
+  --bg-elevated: #171129;
+  --surface: #1d1636;
+  --surface-2: #251c46;
+  --border: rgba(179, 157, 255, 0.18);
+  --border-strong: rgba(179, 157, 255, 0.42);
+  --text: #efeafc;
+  --text-muted: #b3a6dd;
+  --text-faint: #7b6da8;
+
+  --accent: #b39dff;
+  --accent-strong: #d0c2ff;
+  --accent-contrast: #120c22;
+  --accent-soft: rgba(179, 157, 255, 0.14);
+  --accent-softer: rgba(179, 157, 255, 0.07);
+
+  --success: #96dcb2;
+  --success-soft: rgba(150, 220, 178, 0.14);
+  --caution: #ecc27a;
+  --caution-soft: rgba(236, 194, 122, 0.14);
+  --danger: #f0958f;
+  --danger-soft: rgba(240, 149, 143, 0.14);
+
+  --staff-ink: rgba(196, 180, 250, 0.55);
+  --notation-ink: #f1ecfd;
+  --notation-wrong: #f0958f;
+
+  --shadow-1: 0 2px 12px rgba(10, 6, 24, 0.4);
+  --shadow-2: 0 18px 44px rgba(10, 6, 24, 0.55);
+  --glow: 0 6px 26px rgba(179, 157, 255, 0.22);
+}

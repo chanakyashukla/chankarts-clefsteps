@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Responsive QA — ClefSteps</title>
+    <style>
+      body {
+        margin: 0;
+        background: #222;
+        color: #eee;
+        font-family: -apple-system, 'Segoe UI', sans-serif;
+        padding: 16px;
+      }
+      h2 {
+        font-size: 15px;
+        margin: 18px 0 8px;
+      }
+      iframe {
+        border: 1px solid #555;
+        border-radius: 12px;
+        background: #000;
+        display: block;
+      }
+      .row {
+        display: flex;
+        gap: 18px;
+        align-items: flex-start;
+        flex-wrap: wrap;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Phone — 375 × 720 · Home</h2>
+    <iframe src="./qa-report-seed.html#/" width="375" height="720"></iframe>
+
+    <h2>Phone — 375 × 720 · Assessment</h2>
+    <iframe src="./qa-report-seed.html#/assessment/treble/1" width="375" height="720"></iframe>
+
+    <h2>Phone — 375 × 720 · Progress Snapshot</h2>
+    <iframe src="./qa-report-seed.html#/progress" width="375" height="720"></iframe>
+
+    <div class="row">
+      <div>
+        <h2>Tablet — 768 × 900 · Choose Your Clef</h2>
+        <iframe src="./qa-report-seed.html#/clefs" width="768" height="900"></iframe>
+      </div>
+      <div>
+        <h2>Tablet — 768 × 900 · Learning Journey</h2>
+        <iframe src="./qa-report-seed.html#/journey/treble" width="768" height="900"></iframe>
+      </div>
+    </div>
+  </body>
+</html>

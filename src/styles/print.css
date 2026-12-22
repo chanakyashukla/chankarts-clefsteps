@@ -1,0 +1,281 @@
+/* ============================================================
+   Report card + print styles.
+   The report prints on white with elegant gold accents so it
+   looks professional for students, parents and teachers in any
+   theme. Branded as ClefSteps — a ChankArts product.
+   ============================================================ */
+
+.report-card {
+  background: #fffdf8;
+  color: #221a0c;
+  border: 1px solid rgba(154, 107, 29, 0.35);
+  border-radius: var(--radius-lg);
+  padding: clamp(24px, 5vw, 56px);
+  box-shadow: var(--shadow-2);
+}
+
+.report-header {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  padding-bottom: var(--sp-4);
+}
+
+.report-product {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 5vw, 2.75rem);
+  line-height: 1.05;
+  letter-spacing: 0.015em;
+  color: #1c1408;
+}
+
+.report-category {
+  font-size: 0.72rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: #9a6b1d;
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+/* Publisher relationship indicator — deliberately smaller than the descriptor
+   and kept under the brand lockup (never a competing heading). */
+.report-attribution {
+  font-size: 0.62rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #8a7c62;
+  font-weight: 600;
+  margin-top: 7px;
+}
+
+.report-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-2) var(--sp-4);
+  border-top: 2px solid rgba(154, 107, 29, 0.4);
+  padding-top: var(--sp-3);
+  margin-bottom: var(--sp-5);
+}
+
+.report-title {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.35rem, 3.2vw, 1.85rem);
+  margin: 0;
+  color: #7c5412;
+}
+
+/* Standalone demo/preview classification badge. */
+.report-demo {
+  font-size: 0.66rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #7c5412;
+  font-weight: 700;
+  border: 1.5px solid rgba(154, 107, 29, 0.55);
+  border-radius: 999px;
+  padding: 6px 14px;
+  white-space: nowrap;
+}
+
+.report-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: var(--sp-4);
+  margin: 0 0 var(--sp-6);
+}
+
+.report-meta dt {
+  font-size: 0.66rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #8a7c62;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.report-meta dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  color: #221a0c;
+}
+
+.report-score {
+  border: 1px solid rgba(154, 107, 29, 0.35);
+  border-radius: var(--radius-lg);
+  background: rgba(154, 107, 29, 0.06);
+  padding: var(--sp-5);
+  text-align: center;
+  margin-bottom: var(--sp-6);
+}
+
+.report-score-main {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 7vw, 3.8rem);
+  line-height: 1;
+  color: #7c5412;
+}
+
+.report-score-main span {
+  font-size: 0.45em;
+  color: #8a7c62;
+}
+
+.report-score-stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--sp-3) var(--sp-6);
+  margin: var(--sp-4) 0;
+  color: #4a3d27;
+}
+
+.report-remark {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.35rem;
+  color: #7c5412;
+  margin: 0;
+}
+
+/* --------------------------- Answer review --------------------------- */
+
+.report-review {
+  margin-bottom: var(--sp-6);
+}
+
+.report-review h2 {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: #221a0c;
+  margin-bottom: 4px;
+}
+
+.report-review-note {
+  color: #8a7c62;
+  font-size: 0.9rem;
+  margin-bottom: var(--sp-4);
+}
+
+.report-review-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.report-review-table th {
+  text-align: left;
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #8a7c62;
+  font-weight: 700;
+  padding: var(--sp-2) var(--sp-3);
+  border-bottom: 1.5px solid rgba(154, 107, 29, 0.35);
+}
+
+.report-review-table td {
+  padding: var(--sp-3);
+  border-bottom: 1px solid rgba(154, 107, 29, 0.18);
+  color: #4a3d27;
+  vertical-align: middle;
+}
+
+.report-review-table tr {
+  page-break-inside: avoid;
+}
+
+.report-note-cell {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  color: #221a0c;
+}
+
+.report-status-correct {
+  color: #3f7a3a;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.report-status-practise {
+  color: #a8631a;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* --------------------------- Closing + footer ------------------------ */
+
+.report-closing {
+  font-family: var(--font-display);
+  font-style: italic;
+  text-align: center;
+  font-size: 1.15rem;
+  color: #4a3d27;
+  margin: var(--sp-6) 0;
+}
+
+.report-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-4);
+  justify-content: space-between;
+  border-top: 1px solid rgba(154, 107, 29, 0.3);
+  padding-top: var(--sp-4);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8a7c62;
+}
+
+/* --------------------------- Print ---------------------------------- */
+
+@page {
+  size: A4;
+  margin: 14mm;
+}
+
+@media print {
+  body {
+    background: #fff !important;
+    color: #221a0c !important;
+    background-image: none !important;
+  }
+
+  .site-header,
+  .site-footer,
+  .no-print,
+  .btn,
+  .nav-bar {
+    display: none !important;
+  }
+
+  .page {
+    padding: 0 !important;
+  }
+
+  .container,
+  .container-narrow {
+    width: 100% !important;
+  }
+
+  .report-card {
+    border: 1px solid rgba(154, 107, 29, 0.5);
+    box-shadow: none;
+    border-radius: 0;
+    padding: 6mm;
+  }
+
+  .report-header,
+  .report-heading,
+  .report-score {
+    page-break-inside: avoid;
+  }
+
+  .report-review {
+    page-break-before: auto;
+  }
+}

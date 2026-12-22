@@ -1,0 +1,18 @@
+{
+  "name": "ClefSteps — Sight Reading Practice",
+  "short_name": "ClefSteps",
+  "description": "Learn to read musical notes in the treble, bass and alto clefs — one clef at a time, one note at a time. A ChankArts product.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b0a08",
+  "theme_color": "#0b0a08",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

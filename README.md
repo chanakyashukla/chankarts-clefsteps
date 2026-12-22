@@ -1,0 +1,126 @@
+# ClefSteps — Sight Reading Practice
+
+**ClefSteps** — *One clef at a time. One note at a time.*
+A ChankArts product · © 2026 Chanakya Shukla
+
+ClefSteps is a polished, browser-based music education application that teaches students to
+read musical notation confidently across the **treble**, **bass** and **alto** clefs. Each
+clef is an independent learning journey of five progressively challenging levels (15 levels
+in total), with multiple-choice assessments, kind explanatory feedback, retake-friendly
+progress tracking and shareable report cards.
+
+---
+
+## Release 1 notes
+
+- **Student identity step.** Every standalone assessment begins with "Who is taking this
+  test?" — a validated display name (2–80 characters) that is retained and printed on the
+  Progress Snapshot, the PDF report card and the shared report image. No unverified CMA
+  identifiers are accepted.
+- **Demo classification.** Standalone assessments are demo/preview practice and carry a
+  **DEMO TEST** label on the Progress Snapshot, report screen, PDF export and share image.
+  A display name personalises a report but never implies ChankArts Music Academy enrolment.
+- **Demo data separation.** Demo attempts are stored under
+  `chankarts-sight-reading:demo-progress:v1`. Pre-Release 1 attempts are migrated there once
+  (stamped `mode: 'demo'`); the legacy `progress:v1` key is left untouched as a backup and as
+  the future CMA data slot. All previously saved assessments remain accessible.
+- **Report card.** "A ChankArts product" now sits under the SIGHT READING PRACTICE descriptor
+  in the brand lockup; the footer carries only the closing tagline, © 2026 Chanakya Shukla
+  and the assessment reference.
+- **Demo access limits.** Demo practice is currently unlimited and configurable (question
+  counts per level in `data/levels/levels.ts`). Any numerical limits require product-owner
+  approval before application.
+
+## Getting started
+
+```bash
+npm install
+npm run dev        # start the development server (Vite)
+npm test           # run the automated engine tests (Vitest)
+npm run build      # type-check and build the production bundle into dist/
+npm run preview    # preview the production build
+```
+
+The app is a standalone static bundle: no backend, no student accounts. Progress and
+preferences persist in the browser (`localStorage`). `dist/` can be hosted at any path or
+opened directly — routing uses URL hashes so it works everywhere.
+
+## What's inside
+
+| Area | Route | Notes |
+|------|-------|-------|
+| Home | `/` | Hero, how-to-play, learning-first pitch |
+| Choose Your Clef | `/clefs` | Three journeys, each with its anchor note engraved |
+| Learning Journey | `/journey/:clefId` | Five level cards, best scores, mastery suggestions |
+| Assessment | `/assessment/:clefId/:level` | Timed-free multiple choice with instant feedback |
+| Progress Snapshot | `/progress`, `/progress/:attemptId` | Score ring, answer review, attempt history |
+| Report Card | `/report/:attemptId` | Print → "Save as PDF", or share a themed PNG |
+| Theme Settings | `/settings` | 5 themes, student name, audio controls, reset |
+| About | `/about` | Philosophy, curriculum, assumptions, credits |
+| Notation Lab | `/notation-lab` | Visual audit sheet for the notation engine |
+
+## Architecture
+
+```
+src/
+  engines/            framework-free learning logic
+    noteEngine/       pitch model, staff positions, ledger lines, stems
+    questionEngine/   deterministic question generation + distractor strategy
+    assessmentEngine/ attempt records, unique assessment IDs
+    scoringEngine/    scoring, encouraging remarks, mastery suggestions
+  data/
+    clefs/            clef terminology + teaching copy (treble / bass / alto)
+    levels/           the fifteen-level curriculum (ranges, accidentals, counts)
+  components/
+    notation/         SVG engraving (staff, clefs, noteheads, stems, accidentals)
+    assessment/       AssessmentRunner (question flow)
+    progress/         answer review, attempt history + trend
+    report/           printable report card
+    navigation/ themes/ common/
+  services/           storage (localStorage), audio, report PNG, native sharing
+  state/              AppContext (settings + progress)
+  pages/              one file per screen
+  styles/             tokens (5 themes), global UI, print styles
+```
+
+### Design rules
+
+- **Musical accuracy first.** Notes are positioned mathematically from
+  `engines/noteEngine`; the notation, correct answer and options always derive from the
+  same pitch. See `docs/MUSICAL-CONVENTIONS.md` for the conventions and assumptions.
+- **Learning first.** No timers, no failure language, every mistake explained, retakes
+  always allowed, every attempt preserved.
+- **Configurable curriculum.** Levels are data (`data/levels/levels.ts`) — ranges,
+  accidentals, question counts and mastery thresholds change without touching UI code.
+- **Expandable.** Engines have no React/storage dependencies and are ready for a future
+  FastAPI + LMS backend.
+
+## Testing
+
+`npm test` runs 61 Vitest tests covering:
+
+1. note positioning in all three clefs (including ledger-line edge cases),
+2. octave identification (scientific convention, C4 = Middle C = MIDI 60),
+3. ledger-line and stem rules,
+4. sharp/flat spelling and enharmonic separation,
+5. question generation from level data (all fifteen levels, multiple seeds),
+6. answer-option randomisation (uniform across positions, no enharmonic collisions),
+7. scoring and performance remarks (including the "never failure language" rule),
+8. answer review and attempt records,
+9. assessment ID format and result summaries.
+
+Run `npm run dev` and open **`/notation-lab`** for the visual musical-accuracy audit, and
+`mobile-preview.html` for phone/tablet layout checks.
+
+## Audio
+
+`services/audio.ts` is a complete background-music module (optional music, mute + volume,
+seamless looping, no autoplay before a user gesture, reusable across ChankArts products).
+The original score composed by the founder is added by dropping files into
+`src/assets/audio/` and listing them in `AUDIO_TRACKS`.
+
+## Credits
+
+Clef outlines are public-domain SVG engravings from Wikimedia Commons (G, F and C clefs
+with reference staves), calibrated programmatically by `scripts/extract-glyphs.mjs`.
+Built with React, TypeScript and Vite.
