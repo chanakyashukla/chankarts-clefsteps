@@ -148,10 +148,22 @@ Run `npm run dev` and open **`/notation-lab`** for the visual musical-accuracy a
 
 ## Audio
 
-`services/audio.ts` is a complete background-music module (optional music, mute + volume,
-seamless looping, no autoplay before a user gesture, reusable across ChankArts products).
-The original score composed by the founder is added by dropping files into
-`src/assets/audio/` and listing them in `AUDIO_TRACKS`.
+The founder's original ClefSteps score ships in `src/assets/audio/` as two pieces
+(`bgm-01.mp3`, `bgm-02.mp3`) that play in an alternating continuous loop —
+Part 1 → Part 2 → Part 1 → …
+
+- **Starts on its own** with the welcome screen (the first tap or key press releases
+  any browser autoplay block).
+- **Gentle by default** — a 35 % default volume with a 1.2 s fade-in whenever the music
+  starts from silence, so it never bursts in. Track hand-offs do not fade (the score is
+  continuous and must not dip).
+- **Default ON for every user** — with a music toggle in the header and full mute +
+  volume controls in Theme Settings. The on/off choice is remembered per user.
+- **Seamless alternation** — both parts are preloaded and the switch happens in the
+  final ~90 ms of the outgoing part, so Part 1 → Part 2 → Part 1 never leaves a gap.
+  Playback position is remembered per tab, so a reload resumes the music.
+- `services/audio.ts` is a standalone module (reusable across ChankArts products) and
+  is kept completely separate from the assessment engine.
 
 ## Credits
 

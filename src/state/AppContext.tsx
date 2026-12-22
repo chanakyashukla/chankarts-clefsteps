@@ -25,6 +25,7 @@ import {
   type ProgressState,
   type SettingsState,
 } from '@/services/storage';
+import { audioService } from '@/services/audio';
 
 interface AppContextValue {
   settings: SettingsState;
@@ -52,6 +53,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
     document.documentElement.dataset.theme = settings.themeId;
     saveSettings(settings);
   }, [settings]);
+
+  // Background score: apply the saved preference and start the music with the
+  // welcome screen (mounted once per app load).
+  useEffect(() => {
+    audioService.setMuted(settings.audio.muted);
+    audioService.setVolume(settings.audio.volume);
+    if (!settings.audio.muted) audioService.startWhenAllowed();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
     saveDemoProgress(progress);

@@ -23,7 +23,7 @@ const ASSUMPTIONS = [
   'Enharmonic spellings are deliberate: C♯4 and D♭4 sound the same but are different answers, and never appear as options in the same question.',
   'The PDF report card is produced through the browser\u2019s print dialog (choose \u201cSave as PDF\u201d) — no external services are involved.',
   'The mastery suggestion appears after two strong attempts in a row. It only ever recommends — it never locks a level.',
-  'Background audio is optional and will never autoplay; the original ChankArts score is supplied by the founder.',
+  'Background music (the founder\u2019s original two-part score) starts automatically with the welcome screen and alternates between the two parts in a continuous loop. It defaults to ON per user and can be switched off at any time — the choice is remembered.',
   'Standalone assessments are classified as demo practice and labelled "DEMO TEST" on every screen and export; the display name personalises the report but does not imply ChankArts Music Academy enrolment.',
   'Demo assessments are stored under their own local-storage namespace, separate from future CMA student records. Demo practice access is currently unlimited and configurable — any numerical limits must be approved before being applied.',
 ];

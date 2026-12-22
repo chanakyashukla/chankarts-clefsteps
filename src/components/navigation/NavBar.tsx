@@ -1,18 +1,41 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { ClefStepsMark } from '@/components/common/ClefStepsMark';
+import { audioService } from '@/services/audio';
 import { useApp } from '@/state/AppContext';
+import { useAudioState } from '@/hooks/useAudioState';
 import { getLevels } from '@/data/levels/levels';
 import { recommendedLevel } from '@/utils/progress';
 
+function MusicIcon({ muted }: { muted: boolean }) {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+      <path d="M9 18V5l10-2v13" />
+      <circle cx="6.5" cy="18" r="2.5" fill="currentColor" stroke="none" />
+      <circle cx="16.5" cy="16" r="2.5" fill="currentColor" stroke="none" />
+      {muted && <line x1="3.5" y1="2.5" x2="20.5" y2="21.5" />}
+    </svg>
+  );
+}
+
 export function NavBar() {
-  const { settings, attempts } = useApp();
+  const { settings, attempts, setAudioPref } = useApp();
+  const audio = useAudioState();
   const location = useLocation();
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
     setOpen(false);
   }, [location.pathname]);
+
+  const musicOn = !settings.audio.muted;
+  const toggleMusic = () => {
+    const muted = musicOn;
+    setAudioPref({ muted });
+    audioService.setMuted(muted);
+    if (muted) audioService.pause();
+    else void audioService.play();
+  };
 
   const clefId = settings.lastClefId;
   const journeyHref = clefId ? `/journey/${clefId}` : '/clefs';
@@ -42,6 +65,17 @@ export function NavBar() {
               <span className="brand-sub">Sight Reading Practice</span>
             </span>
           </Link>
+
+          <button
+            type="button"
+            className="nav-icon-btn"
+            aria-pressed={!musicOn ? undefined : true}
+            aria-label={musicOn ? 'Turn background music off' : 'Turn background music on'}
+            title={musicOn ? `Music on — ${audio.currentTrackTitle ?? 'ClefSteps score'}` : 'Music off'}
+            onClick={toggleMusic}
+          >
+            <MusicIcon muted={!musicOn} />
+          </button>
 
           <button
             type="button"

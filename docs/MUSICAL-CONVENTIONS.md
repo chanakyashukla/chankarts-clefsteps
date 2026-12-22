@@ -139,9 +139,11 @@ counts, ranges, accidentals, distractor profiles and mastery thresholds are data
    print-optimised report card (choose "Save as PDF"). This keeps the product free of
    external services and works offline. Native sharing sends a theme-matched PNG report
    card through the device share sheet where supported, falling back to downloading it.
-6. **Audio.** The founder's original score will be supplied later; the audio module
-   (`services/audio.ts`) is complete and waiting. Music is optional, controlled by mute and
-   volume, loops seamlessly and never autoplays before a user gesture.
+6. **Audio.** The founder's original score ships as two pieces (`src/assets/audio/`)
+   that alternate in a continuous loop — Part 1 → Part 2 → Part 1 → … Music starts
+   automatically with the welcome screen (as soon as the browser permits sound) and
+   defaults to ON per user; mute and volume controls switch it off, and that choice is
+   remembered per user.
 7. **Persistence.** Progress and preferences are stored in `localStorage` under a
    versioned namespace. Every attempt is kept; retakes never overwrite earlier records.
 

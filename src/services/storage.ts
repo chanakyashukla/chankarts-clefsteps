@@ -23,7 +23,8 @@ export interface ProgressState {
 }
 
 export interface SettingsState {
-  version: 1;
+  /** Schema version — 2 introduced the shipped background score (default: on). */
+  version: number;
   themeId: string;
   studentName: string;
   audio: {
@@ -37,10 +38,10 @@ export interface SettingsState {
 export const EMPTY_PROGRESS: ProgressState = { version: 1, attempts: [] };
 
 export const DEFAULT_SETTINGS: SettingsState = {
-  version: 1,
+  version: 3,
   themeId: 'gold',
   studentName: '',
-  audio: { muted: true, volume: 0.6 },
+  audio: { muted: false, volume: 0.35 },
 };
 
 function read<T>(key: string, fallback: T): T {
@@ -97,12 +98,25 @@ export function saveDemoProgress(state: ProgressState): void {
 
 export function loadSettings(): SettingsState {
   const state = read<Partial<SettingsState>>(STORAGE_KEYS.settings, {});
-  return {
+  const migrated: SettingsState = {
     ...DEFAULT_SETTINGS,
     ...state,
     audio: { ...DEFAULT_SETTINGS.audio, ...(state.audio ?? {}) },
-    version: 1,
+    version: 3,
   };
+  // Schema v1 predates the shipped score — "muted" then meant "no music exists",
+  // not a user's choice. From v2 the background score is ON by default and the
+  // student's own choice (once made) is respected.
+  if ((state.version ?? 1) < 2) {
+    migrated.audio.muted = false;
+  }
+  // v3 made the default listening level gentle: the v2 auto-saved default (0.6)
+  // was too loud for background music, so pre-v3 volumes are capped once at the
+  // new default — anything the student chose below it is kept.
+  if ((state.version ?? 1) < 3) {
+    migrated.audio.volume = Math.min(migrated.audio.volume, 0.35);
+  }
+  return migrated;
 }
 
 export function saveSettings(state: SettingsState): void {

@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ThemePicker } from '@/components/themes/ThemePicker';
-import { AUDIO_TRACKS, audioService } from '@/services/audio';
+import { audioService } from '@/services/audio';
+import { useAudioState } from '@/hooks/useAudioState';
 import { useApp } from '@/state/AppContext';
 import { usePageTitle } from '@/hooks/usePageTitle';
 
@@ -9,9 +10,7 @@ export function Settings() {
   usePageTitle('Theme Settings');
   const { settings, setStudentName, setAudioPref, resetProgress, attempts } = useApp();
   const [confirmingReset, setConfirmingReset] = useState(false);
-  const [playing, setPlaying] = useState(false);
-
-  const hasScore = AUDIO_TRACKS.length > 0;
+  const audio = useAudioState();
 
   return (
     <main className="page">
@@ -59,9 +58,9 @@ export function Settings() {
           <div className="card">
             <h2>Background music</h2>
             <p className="muted">
-              {hasScore
-                ? 'The original ChankArts score, composed for this app.'
-                : 'The original background score for this app is being composed by the founder and will appear here. The controls below are ready and will be remembered.'}
+              The founder&rsquo;s original ClefSteps score — two pieces that alternate in a
+              continuous loop (Part 1 → Part 2 → Part 1 → …). Music plays automatically, starting
+              with the welcome screen, and you can switch it off at any time.
             </p>
 
             <div className="stack-4" style={{ marginTop: 'var(--sp-4)' }}>
@@ -75,7 +74,6 @@ export function Settings() {
                     audioService.setMuted(!unmuted);
                     if (unmuted) void audioService.play();
                     else audioService.pause();
-                    setPlaying(unmuted && hasScore);
                   }}
                 />
                 <span>Music on</span>
@@ -100,30 +98,16 @@ export function Settings() {
                 />
               </div>
 
-              {hasScore && (
-                <div className="btn-row">
-                  <button
-                    type="button"
-                    className="btn btn-surface btn-sm"
-                    onClick={async () => {
-                      if (playing) {
-                        audioService.pause();
-                        setPlaying(false);
-                      } else {
-                        await audioService.play();
-                        setPlaying(true);
-                      }
-                    }}
-                  >
-                    {playing ? 'Pause music' : 'Play music'}
-                  </button>
-                </div>
+              {audio.currentTrackTitle && !settings.audio.muted && (
+                <p className="chip chip-accent" style={{ textTransform: 'none', letterSpacing: '0.02em' }}>
+                  {audio.playing ? 'Now playing' : 'Ready'}: {audio.currentTrackTitle}
+                </p>
               )}
             </div>
 
             <p className="faint" style={{ marginTop: 'var(--sp-4)', marginBottom: 0 }}>
-              Music never starts on its own — browsers require a tap or key press first. Audio is
-              kept completely separate from the assessment engine.
+              Your on/off choice is remembered on this device. Audio is kept completely separate
+              from the assessment engine.
             </p>
           </div>
         </section>

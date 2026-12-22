@@ -422,10 +422,38 @@ img {
   cursor: pointer;
 }
 
+.nav-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition:
+    color var(--speed) var(--ease),
+    border-color var(--speed) var(--ease),
+    background var(--speed) var(--ease);
+}
+
+.nav-icon-btn:hover {
+  color: var(--accent-strong);
+  border-color: var(--accent);
+  background: var(--accent-softer);
+}
+
 @media (max-width: 1020px) {
   .nav-toggle {
     display: inline-flex;
     align-items: center;
+    margin-left: 0;
+  }
+
+  .nav-icon-btn {
+    margin-left: auto;
   }
 
   .nav-links {
